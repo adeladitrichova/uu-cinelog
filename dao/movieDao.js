@@ -29,3 +29,15 @@ export async function createMovie(movie) {
   await writeJsonArray(FILE, movies);
   return movie;
 }
+
+export async function updateMovie(id, fields) {
+  const movies = await readJsonArray(FILE);
+  const index = movies.findIndex((m) => m.id === id);
+  if (index === -1) {
+    return null;
+  }
+  const updated = { ...movies[index], ...fields };
+  movies[index] = updated;
+  await writeJsonArray(FILE, movies);
+  return updated;
+}

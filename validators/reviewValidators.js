@@ -59,3 +59,11 @@ export function validateReviewDeleteQuery(query) {
   }
   return { ok: true, data: { id: String(id).trim() } };
 }
+
+export function validateReviewListByMovieQuery(query) {
+  const movieId = query?.movieId;
+  if (movieId === undefined || movieId === null || String(movieId).trim() === "") {
+    return { ok: false, status: 400, message: "Query parameter movieId is required" };
+  }
+  return { ok: true, data: { movieId: String(movieId).trim() } };
+}

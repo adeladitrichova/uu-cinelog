@@ -1,7 +1,11 @@
 import { v4 as uuidv4 } from "uuid";
 import * as movieDao from "../dao/movieDao.js";
 import * as reviewDao from "../dao/reviewDao.js";
-import { validateMovieCreateDto, validateMovieGetQuery } from "../validators/movieValidators.js";
+import {
+  validateMovieCreateDto,
+  validateMovieGetQuery,
+  validateMovieUpdateDto,
+} from "../validators/movieValidators.js";
 
 function averageRatingForReviews(reviews) {
   if (!reviews.length) {
@@ -79,6 +83,36 @@ export async function getMovie(req, res, next) {
 
     const reviews = await reviewDao.findReviewsByMovieId(movie.id);
     return res.status(200).json({ movie, reviews });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function updateMovie(req, res, next) {
+  try {
+    const check = validateMovieUpdateDto(req.body);
+    if (!check.ok) {
+      return res.status(check.status).json({ message: check.message });
+    }
+
+    const current = await movieDao.findMovieById(check.data.id);
+    if (!current) {
+      return res.status(404).json({ message: "Movie not found" });
+    }
+
+    const duplicate = await movieDao.findMovieByTitleAndYear(check.data.title, check.data.year);
+    if (duplicate && duplicate.id !== check.data.id) {
+      return res.status(400).json({ message: "Movie already exists" });
+    }
+
+    const updated = await movieDao.updateMovie(check.data.id, {
+      title: check.data.title,
+      year: check.data.year,
+      genre: check.data.genre,
+      director: check.data.director,
+    });
+
+    return res.status(200).json(updated);
   } catch (err) {
     next(err);
   }

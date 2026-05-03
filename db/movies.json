@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "id": "a1000000-0000-4000-8000-000000000001",
+    "title": "The Seventh Seal",
+    "year": 1957,
+    "genre": "Drama",
+    "director": "Ingmar Bergman"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-000000000002",
+    "title": "Blade Runner",
+    "year": 1982,
+    "genre": "Sci-Fi",
+    "director": "Ridley Scott"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-000000000003",
+    "title": "Parasite",
+    "year": 2019,
+    "genre": "Thriller",
+    "director": "Bong Joon-ho"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-000000000004",
+    "title": "Arrival",
+    "year": 2016,
+    "genre": "Sci-Fi",
+    "director": "Denis Villeneuve"
+  }
+]

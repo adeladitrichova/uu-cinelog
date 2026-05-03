@@ -4,6 +4,7 @@ import * as reviewDao from "../dao/reviewDao.js";
 import {
   validateReviewCreateDto,
   validateReviewDeleteQuery,
+  validateReviewListByMovieQuery,
 } from "../validators/reviewValidators.js";
 
 export async function createReview(req, res, next) {
@@ -46,6 +47,25 @@ export async function deleteReview(req, res, next) {
     }
 
     return res.status(200).json({ message: "Review deleted successfully" });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function listReviewsByMovie(req, res, next) {
+  try {
+    const check = validateReviewListByMovieQuery(req.query);
+    if (!check.ok) {
+      return res.status(check.status).json({ message: check.message });
+    }
+
+    const movie = await movieDao.findMovieById(check.data.movieId);
+    if (!movie) {
+      return res.status(404).json({ message: "Movie not found" });
+    }
+
+    const reviews = await reviewDao.findReviewsByMovieId(check.data.movieId);
+    return res.status(200).json(reviews);
   } catch (err) {
     next(err);
   }

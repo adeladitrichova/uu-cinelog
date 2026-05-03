@@ -36,6 +36,28 @@
   </section>
 
   <section>
+    <h2>POST /movie/update</h2>
+    <form id="form-update-movie">
+      <div><label>id <input name="id" required /></label></div>
+      <div><label>title <input name="title" required /></label></div>
+      <div><label>year <input name="year" type="number" required /></label></div>
+      <div><label>genre <input name="genre" required /></label></div>
+      <div><label>director <input name="director" required /></label></div>
+      <button type="submit">Update movie</button>
+    </form>
+    <pre id="out-update-movie"></pre>
+  </section>
+
+  <section>
+    <h2>GET /review/listByMovie?movieId=</h2>
+    <form id="form-list-reviews">
+      <div><label>movieId <input name="movieId" required /></label></div>
+      <button type="submit">List reviews for movie</button>
+    </form>
+    <pre id="out-list-reviews"></pre>
+  </section>
+
+  <section>
     <h2>POST /review/create</h2>
     <form id="form-create-review">
       <div><label>movieId <input name="movieId" required /></label></div>
@@ -114,6 +136,44 @@
       const id = encodeURIComponent(fd.get("id"));
       try {
         const res = await fetch("/movie/get?id=" + id);
+        const data = await res.json().catch(() => ({}));
+        await showResponse(pre, res, data);
+      } catch (e) {
+        pre.textContent = String(e);
+      }
+    });
+
+    document.getElementById("form-update-movie").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const pre = document.getElementById("out-update-movie");
+      const fd = new FormData(ev.target);
+      const body = {
+        id: fd.get("id"),
+        title: fd.get("title"),
+        year: Number(fd.get("year")),
+        genre: fd.get("genre"),
+        director: fd.get("director"),
+      };
+      try {
+        const res = await fetch("/movie/update", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json().catch(() => ({}));
+        await showResponse(pre, res, data);
+      } catch (e) {
+        pre.textContent = String(e);
+      }
+    });
+
+    document.getElementById("form-list-reviews").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const pre = document.getElementById("out-list-reviews");
+      const fd = new FormData(ev.target);
+      const movieId = encodeURIComponent(fd.get("movieId"));
+      try {
+        const res = await fetch("/review/listByMovie?movieId=" + movieId);
         const data = await res.json().catch(() => ({}));
         await showResponse(pre, res, data);
       } catch (e) {
