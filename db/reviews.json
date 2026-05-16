@@ -19,5 +19,12 @@
     "rating": 5,
     "text": "Perfect pacing and twist.",
     "date": "2026-02-01T09:00:00.000Z"
+  },
+  {
+    "id": "b2fb1394-b428-4ce0-98db-b7a628ab4e7b",
+    "movieId": "30c04d73-5325-4afd-b1f3-c65f8c164ff2",
+    "rating": 5,
+    "text": "Masterpiece.",
+    "date": "2026-05-16T22:28:46.110Z"
   }
 ]

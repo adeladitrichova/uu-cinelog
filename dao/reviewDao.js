@@ -33,3 +33,13 @@ export async function deleteReviewById(id) {
   await writeJsonArray(FILE, reviews);
   return true;
 }
+
+export async function deleteReviewsByMovieId(movieId) {
+  const reviews = await readJsonArray(FILE);
+  const next = reviews.filter((r) => r.movieId !== movieId);
+  const removed = reviews.length - next.length;
+  if (removed > 0) {
+    await writeJsonArray(FILE, next);
+  }
+  return removed;
+}

@@ -26,5 +26,12 @@
     "year": 2016,
     "genre": "Sci-Fi",
     "director": "Denis Villeneuve"
+  },
+  {
+    "id": "30c04d73-5325-4afd-b1f3-c65f8c164ff2",
+    "title": "Fight Club",
+    "year": 1999,
+    "genre": "Thriller",
+    "director": "David Fincher"
   }
 ]

@@ -41,3 +41,14 @@ export async function updateMovie(id, fields) {
   await writeJsonArray(FILE, movies);
   return updated;
 }
+
+export async function deleteMovieById(id) {
+  const movies = await readJsonArray(FILE);
+  const index = movies.findIndex((m) => m.id === id);
+  if (index === -1) {
+    return false;
+  }
+  movies.splice(index, 1);
+  await writeJsonArray(FILE, movies);
+  return true;
+}

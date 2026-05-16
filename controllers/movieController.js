@@ -117,3 +117,23 @@ export async function updateMovie(req, res, next) {
     next(err);
   }
 }
+
+export async function deleteMovie(req, res, next) {
+  try {
+    const check = validateMovieGetQuery(req.query);
+    if (!check.ok) {
+      return res.status(check.status).json({ message: check.message });
+    }
+
+    const current = await movieDao.findMovieById(check.data.id);
+    if (!current) {
+      return res.status(404).json({ message: "Movie not found" });
+    }
+
+    await reviewDao.deleteReviewsByMovieId(check.data.id);
+    await movieDao.deleteMovieById(check.data.id);
+    return res.status(200).json({ message: "Movie deleted successfully" });
+  } catch (err) {
+    next(err);
+  }
+}
