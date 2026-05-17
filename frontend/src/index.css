@@ -571,6 +571,26 @@ a {
   }
 }
 
+.not-found-page {
+  text-align: center;
+  padding: 3rem 1rem 4rem;
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+.not-found-code {
+  margin: 0 0 0.5rem;
+  font-size: clamp(4rem, 12vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+  letter-spacing: -0.04em;
+}
+
+.not-found-page .page-sub {
+  margin-bottom: 1.75rem;
+}
+
 @media (max-width: 720px) {
   .nav-links {
     order: 3;

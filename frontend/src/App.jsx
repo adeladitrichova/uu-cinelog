@@ -1,9 +1,10 @@
-import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
+import { BrowserRouter, Route, Routes, useParams } from 'react-router-dom'
 import Layout from './components/Layout'
 import MovieDetail from './pages/MovieDetail'
 import MovieEdit from './pages/MovieEdit'
 import MovieForm from './pages/MovieForm'
 import MovieList from './pages/MovieList'
+import NotFoundPage from './pages/NotFoundPage'
 
 function MovieDetailRoute() {
   const { id } = useParams()
@@ -14,7 +15,7 @@ function MovieEditRoute() {
   const { id } = useParams()
   return <MovieEdit key={id} />
 }
-
+   
 export default function App() {
   return (
     <BrowserRouter>
@@ -24,7 +25,7 @@ export default function App() {
           <Route path="/movie/create" element={<MovieForm />} />
           <Route path="/movie/edit/:id" element={<MovieEditRoute />} />
           <Route path="/movie/:id" element={<MovieDetailRoute />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
