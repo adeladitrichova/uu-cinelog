@@ -1,20 +1,12 @@
 {
   "name": "uu-cinelog",
   "version": "1.0.0",
-  "description": "CineLog — movie review API (Express + JSON persistence)",
-  "type": "module",
-  "main": "index.js",
+  "private": true,
+  "description": "CineLog — movie review app",
   "scripts": {
-    "start": "node index.js",
-    "dev": "node --watch index.js",
-    "start:prod": "NODE_ENV=production node index.js",
+    "start": "npm start --prefix backend",
+    "dev": "npm run dev --prefix backend",
+    "start:prod": "npm run start:prod --prefix backend",
     "build:frontend": "npm run build --prefix frontend"
-  },
-  "engines": {
-    "node": ">=18"
-  },
-  "dependencies": {
-    "express": "^4.21.2",
-    "uuid": "^11.0.5"
   }
 }

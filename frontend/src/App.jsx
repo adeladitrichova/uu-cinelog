@@ -2,7 +2,7 @@ import { BrowserRouter, Route, Routes, useParams } from 'react-router-dom'
 import Layout from './components/Layout'
 import MovieDetail from './pages/MovieDetail'
 import MovieEdit from './pages/MovieEdit'
-import MovieForm from './pages/MovieForm'
+import MovieCreate from './pages/MovieCreate'
 import MovieList from './pages/MovieList'
 import NotFoundPage from './pages/NotFoundPage'
 
@@ -22,7 +22,7 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<MovieList />} />
-          <Route path="/movie/create" element={<MovieForm />} />
+          <Route path="/movie/create" element={<MovieCreate />} />
           <Route path="/movie/edit/:id" element={<MovieEditRoute />} />
           <Route path="/movie/:id" element={<MovieDetailRoute />} />
           <Route path="*" element={<NotFoundPage />} />

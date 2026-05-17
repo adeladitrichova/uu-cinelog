@@ -5,7 +5,7 @@ import MovieEditorForm from '../components/MovieEditorForm'
 
 const blank = { title: '', year: '', genre: '', director: '' }
 
-export default function MovieForm() {
+export default function MovieCreate() {
   const navigate = useNavigate()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)

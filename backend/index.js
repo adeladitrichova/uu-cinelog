@@ -10,9 +10,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT ?? 3000;
 const isProd = process.env.NODE_ENV === "production";
 
+const repoRoot = path.join(__dirname, "..");
 const publicDir = path.join(__dirname, "public");
 const legacyIndexHtml = path.join(publicDir, "index.html");
-const frontendRoot = path.join(__dirname, "frontend");
+const frontendRoot = path.join(repoRoot, "frontend");
 const frontendDist = path.join(frontendRoot, "dist");
 const spaIndexHtml = path.join(frontendDist, "index.html");
 
