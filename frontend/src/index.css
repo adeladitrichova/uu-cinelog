@@ -534,17 +534,46 @@ a {
   margin-bottom: 0.35rem;
 }
 
-.review-stars {
-  font-size: 1rem;
+.star-rating {
+  display: flex;
+  gap: 0.2rem;
+  font-size: 1.35rem;
   letter-spacing: 0.05em;
 }
 
-.review-stars .star {
+.star-rating .star {
   color: var(--text-muted);
+  line-height: 1;
 }
 
-.review-stars .star.on {
+.star-rating .star.on {
   color: var(--accent);
+}
+
+.star-rating .star-btn {
+  padding: 0.15rem;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    color 0.12s ease,
+    transform 0.12s ease;
+}
+
+.star-rating .star-btn:hover:not(:disabled),
+.star-rating .star-btn:focus-visible:not(:disabled) {
+  transform: scale(1.12);
+}
+
+.star-rating .star-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.star-rating-readonly .star {
+  pointer-events: none;
 }
 
 .review-date {

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import StarRating from './StarRating'
 
 export default function AddReviewForm({ movieId, onCreated }) {
   const [rating, setRating] = useState(5)
@@ -25,21 +26,10 @@ export default function AddReviewForm({ movieId, onCreated }) {
     <form className="card review-form" onSubmit={handleSubmit}>
       <h3 className="section-title">Write a review</h3>
       {error && <p className="form-error">{error}</p>}
-      <label className="field">
+      <div className="field">
         <span className="field-label">Rating</span>
-        <select
-          className="input"
-          value={rating}
-          onChange={(e) => setRating(e.target.value)}
-          disabled={submitting}
-        >
-          {[1, 2, 3, 4, 5].map((n) => (
-            <option key={n} value={n}>
-              {n}
-            </option>
-          ))}
-        </select>
-      </label>
+        <StarRating value={rating} onChange={setRating} disabled={submitting} />
+      </div>
       <label className="field">
         <span className="field-label">Review</span>
         <textarea
