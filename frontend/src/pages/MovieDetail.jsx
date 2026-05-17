@@ -9,6 +9,7 @@ import {
 } from '../api/client'
 import AddReviewForm from '../components/AddReviewForm'
 import ReviewItem from '../components/ReviewItem'
+import StarRating from '../components/StarRating'
 
 function averageFromReviews(reviews) {
   if (!reviews?.length) return 0
@@ -50,6 +51,7 @@ export default function MovieDetail() {
   }, [id])
 
   const avg = useMemo(() => averageFromReviews(reviews), [reviews])
+  const displayStars = avg === 0 ? 0 : Math.round(avg)
   const posterSrc = movie ? `https://picsum.photos/seed/${encodeURIComponent(movie.id)}/500/750` : ''
 
   async function handleReviewCreated(payload) {
@@ -84,76 +86,100 @@ export default function MovieDetail() {
 
   if (loading || (!error && !movie)) {
     return (
-      <div className="page">
-        <p className="muted">Loading…</p>
+      <div className="page movie-detail-page">
+        <div className="detail-shell">
+          <p className="muted">Loading…</p>
+        </div>
       </div>
     )
   }
 
   if (error) {
     return (
-      <div className="page">
-        <p className="banner banner-error">{error}</p>
-        <Link to="/" className="text-link">
-          ← Back to list
-        </Link>
+      <div className="page movie-detail-page">
+        <div className="detail-shell">
+          <Link to="/" className="detail-back-link">
+            ← Back to list
+          </Link>
+          <p className="banner banner-error">{error}</p>
+        </div>
       </div>
     )
   }
 
   return (
     <div className="page movie-detail-page">
-      <p className="breadcrumb">
-        <Link to="/" className="text-link">
-          Movies
-        </Link>
-        <span className="breadcrumb-sep">/</span>
-        <span>{movie.title}</span>
-      </p>
+      <div className="detail-shell">
+        <nav className="detail-breadcrumb" aria-label="Breadcrumb">
+          <Link to="/">Movies</Link>
+          <span className="breadcrumb-sep">/</span>
+          <span className="detail-breadcrumb-current">{movie.title}</span>
+        </nav>
 
-      <div className="detail-hero">
-        <div className="detail-poster">
-          <img src={posterSrc} alt="" />
-        </div>
-        <div className="detail-main">
-          <h1 className="page-title detail-title">{movie.title}</h1>
-          <p className="detail-facts">
-            <span>{movie.genre}</span>
-            <span className="dot">·</span>
-            <span>{movie.year}</span>
-            <span className="dot">·</span>
-            <span>{movie.director}</span>
-          </p>
-          <p className="detail-rating-line">
-            Average rating:{' '}
-            <strong className="accent-text">{avg === 0 ? '—' : avg.toFixed(2)}</strong>
-            <span className="muted"> ({reviews.length} review{reviews.length === 1 ? '' : 's'})</span>
-          </p>
-          <div className="detail-actions">
-            <Link to={`/movie/edit/${movie.id}`} className="btn btn-primary">
-              Edit movie
-            </Link>
-            <button type="button" className="btn btn-danger-outline" onClick={handleDeleteMovie}>
-              Delete movie
-            </button>
+        <article className="card detail-hero-card">
+          <div className="detail-hero">
+            <div className="detail-poster">
+              <img src={posterSrc} alt="" />
+            </div>
+            <div className="detail-main">
+              <h1 className="page-title detail-title">{movie.title}</h1>
+              <p className="detail-facts">
+                <span>{movie.genre}</span>
+                <span className="dot">·</span>
+                <span>{movie.year}</span>
+                <span className="dot">·</span>
+                <span>{movie.director}</span>
+              </p>
+              <div className="detail-rating-block">
+                <span className="detail-rating-label">Average rating</span>
+                <div className="detail-rating-value">
+                  {avg === 0 ? (
+                    <span className="muted">No ratings yet</span>
+                  ) : (
+                    <>
+                      <StarRating value={displayStars} readOnly />
+                      <span className="detail-rating-score">{avg.toFixed(2)}</span>
+                    </>
+                  )}
+                </div>
+                <span className="detail-rating-count muted">
+                  {reviews.length} review{reviews.length === 1 ? '' : 's'}
+                </span>
+              </div>
+              <div className="detail-actions">
+                <Link to={`/movie/edit/${movie.id}`} className="btn btn-primary">
+                  Edit movie
+                </Link>
+                <button type="button" className="btn btn-danger-outline" onClick={handleDeleteMovie}>
+                  Delete movie
+                </button>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
+        </article>
 
-      <div className="detail-columns">
-        <section className="detail-reviews">
-          <h2 className="section-title">Reviews</h2>
-          {reviews.length === 0 ? (
-            <p className="muted">No reviews yet. Be the first to add one.</p>
-          ) : (
-            <ul className="review-list">
-              {reviews.map((r) => (
-                <ReviewItem key={r.id} review={r} onDelete={handleDeleteReview} />
-              ))}
-            </ul>
-          )}
-        </section>
-        <AddReviewForm movieId={movie.id} onCreated={handleReviewCreated} />
+        <div className="detail-columns">
+          <h2 className="section-title detail-columns-heading detail-columns-heading-reviews">
+            Reviews
+          </h2>
+          <h2 className="section-title detail-columns-heading detail-columns-heading-write">
+            Write a review
+          </h2>
+          <section className="detail-reviews">
+            {reviews.length === 0 ? (
+              <p className="detail-empty muted">No reviews yet. Be the first to add one.</p>
+            ) : (
+              <ul className="review-list">
+                {reviews.map((r) => (
+                  <ReviewItem key={r.id} review={r} onDelete={handleDeleteReview} />
+                ))}
+              </ul>
+            )}
+          </section>
+          <aside className="detail-aside">
+            <AddReviewForm movieId={movie.id} onCreated={handleReviewCreated} showTitle={false} />
+          </aside>
+        </div>
       </div>
     </div>
   )

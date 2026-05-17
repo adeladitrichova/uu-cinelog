@@ -29,23 +29,19 @@ export default function MovieCreate() {
 
   return (
     <div className="page form-page">
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">Add movie</h1>
-          <p className="page-sub">
-            <Link to="/" className="text-link">
-              ← Back to list
-            </Link>
-          </p>
-        </div>
+      <div className="form-shell">
+        <Link to="/" className="form-back-link">
+          ← Back to list
+        </Link>
+        <h1 className="page-title form-page-title">Add movie</h1>
+        <MovieEditorForm
+          initial={blank}
+          submitLabel={busy ? 'Saving…' : 'Save movie'}
+          onSubmit={handleSubmit}
+          error={error}
+          disabled={busy}
+        />
       </div>
-      <MovieEditorForm
-        initial={blank}
-        submitLabel={busy ? 'Saving…' : 'Save movie'}
-        onSubmit={handleSubmit}
-        error={error}
-        disabled={busy}
-      />
     </div>
   )
 }

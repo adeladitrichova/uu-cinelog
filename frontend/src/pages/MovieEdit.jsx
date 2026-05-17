@@ -72,23 +72,19 @@ export default function MovieEdit() {
 
   return (
     <div className="page form-page">
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">Edit movie</h1>
-          <p className="page-sub">
-            <Link to={`/movie/${id}`} className="text-link">
-              ← Back to detail
-            </Link>
-          </p>
-        </div>
+      <div className="form-shell">
+        <Link to={`/movie/${id}`} className="form-back-link">
+          ← Back to detail
+        </Link>
+        <h1 className="page-title form-page-title">Edit movie</h1>
+        <MovieEditorForm
+          initial={initial}
+          submitLabel={busy ? 'Saving…' : 'Save changes'}
+          onSubmit={handleSubmit}
+          error={error}
+          disabled={busy}
+        />
       </div>
-      <MovieEditorForm
-        initial={initial}
-        submitLabel={busy ? 'Saving…' : 'Save changes'}
-        onSubmit={handleSubmit}
-        error={error}
-        disabled={busy}
-      />
     </div>
   )
 }

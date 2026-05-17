@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import StarRating from './StarRating'
 
-export default function AddReviewForm({ movieId, onCreated }) {
+export default function AddReviewForm({ movieId, onCreated, showTitle = true }) {
   const [rating, setRating] = useState(5)
   const [text, setText] = useState('')
   const [error, setError] = useState('')
@@ -24,7 +24,7 @@ export default function AddReviewForm({ movieId, onCreated }) {
 
   return (
     <form className="card review-form" onSubmit={handleSubmit}>
-      <h3 className="section-title">Write a review</h3>
+      {showTitle && <h3 className="section-title">Write a review</h3>}
       {error && <p className="form-error">{error}</p>}
       <div className="field">
         <span className="field-label">Rating</span>
@@ -42,9 +42,11 @@ export default function AddReviewForm({ movieId, onCreated }) {
           disabled={submitting}
         />
       </label>
-      <button type="submit" className="btn btn-primary" disabled={submitting}>
-        {submitting ? 'Submitting…' : 'Submit review'}
-      </button>
+      <div className="form-actions">
+        <button type="submit" className="btn btn-primary" disabled={submitting}>
+          {submitting ? 'Submitting…' : 'Submit review'}
+        </button>
+      </div>
     </form>
   )
 }
