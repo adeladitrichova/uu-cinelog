@@ -11,6 +11,7 @@ export default function MovieList() {
   const [movies, setMovies] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [genreFilter, setGenreFilter] = useState('')
 
   useEffect(() => {
     let cancelled = false
@@ -33,7 +34,18 @@ export default function MovieList() {
   }, [])
 
   const sorted = useMemo(() => sortNewestFirst(movies), [movies])
-  const newest = useMemo(() => sorted.slice(0, 6), [sorted])
+
+  const genres = useMemo(() => {
+    const unique = new Set(movies.map((m) => m.genre).filter(Boolean))
+    return [...unique].sort((a, b) => a.localeCompare(b))
+  }, [movies])
+
+  const filtered = useMemo(() => {
+    if (!genreFilter) return sorted
+    return sorted.filter((m) => m.genre === genreFilter)
+  }, [sorted, genreFilter])
+
+  const newest = useMemo(() => filtered.slice(0, 6), [filtered])
 
   async function handleDelete(movie) {
     if (!window.confirm(`Delete “${movie.title}” and all its reviews?`)) return
@@ -61,11 +73,44 @@ export default function MovieList() {
       {error && <p className="banner banner-error">{error}</p>}
       {loading && <p className="muted">Loading…</p>}
 
+      {!loading && !error && movies.length > 0 && (
+        <div className="movie-list-toolbar">
+          <label className="genre-filter">
+            <span className="field-label">Filter by genre</span>
+            <select
+              className="input input-select"
+              value={genreFilter}
+              onChange={(e) => setGenreFilter(e.target.value)}
+            >
+              <option value="">All genres</option>
+              {genres.map((genre) => (
+                <option key={genre} value={genre}>
+                  {genre}
+                </option>
+              ))}
+            </select>
+          </label>
+          {genreFilter && (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => setGenreFilter('')}
+            >
+              Clear filter
+            </button>
+          )}
+        </div>
+      )}
+
       {!loading && !error && movies.length === 0 && (
         <p className="muted">No movies yet. Add one to get started.</p>
       )}
 
-      {!loading && newest.length > 0 && (
+      {!loading && !error && movies.length > 0 && filtered.length === 0 && (
+        <p className="muted">No movies in this genre.</p>
+      )}
+
+      {!loading && !genreFilter && newest.length > 0 && (
         <section className="movie-section">
           <h2 className="section-title">Newest</h2>
           <div className="movie-row">
@@ -76,11 +121,11 @@ export default function MovieList() {
         </section>
       )}
 
-      {!loading && sorted.length > 0 && (
+      {!loading && filtered.length > 0 && (
         <section className="movie-section">
-          <h2 className="section-title">All movies</h2>
+          <h2 className="section-title">{genreFilter ? genreFilter : 'All movies'}</h2>
           <div className="movie-grid">
-            {sorted.map((m) => (
+            {filtered.map((m) => (
               <MovieCard key={m.id} movie={m} onDelete={handleDelete} />
             ))}
           </div>
