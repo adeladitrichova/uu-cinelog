@@ -2,63 +2,141 @@
 
 ## What it is
 
-**CineLog** is a small backend for tracking movies and reviews. You can store movies (title, year, genre, director), attach ratings (1–5) and review text, delete reviews, and list movies with an **average rating** derived from saved reviews.
+**CineLog** is a movie review app: store movies (title, year, genre, director), add star ratings (1–5) and review text, and browse your collection with **average ratings** computed from reviews.
 
-It is a **REST API built with Express.js**; data is stored in local JSON files under `db/` (no traditional database). The repo also includes a **minimal test page** (`public/index.html`) for trying the endpoints manually in a browser.
+The project is split into:
+
+- **`backend/`** — Express REST API with JSON file storage
+- **`frontend/`** — React SPA (Vite + React Router)
 
 ---
 
-## Overview
+## Project structure
 
-| Area | Description |
-|------|-------------|
-| Backend | Node.js, Express: `routes` → `controllers` → `validators` → `dao` |
-| Storage | `db/movies.json`, `db/reviews.json` |
-| Test UI | After starting the server, open the root URL `/` |
+```
+uu-cinelog/
+├── backend/
+│   ├── index.js          # API + serves UI in dev/prod
+│   ├── controllers/
+│   ├── dao/
+│   ├── routes/
+│   ├── validators/
+│   └── db/               # movies.json, reviews.json
+├── frontend/
+│   └── src/              # React pages & components
+└── package.json          # Root scripts (start, build:frontend, …)
+```
 
 ---
 
 ## How to run
 
-1. Install dependencies from the project root:
+### Prerequisites
 
-   ```bash
-   npm install
-   ```
+- **Node.js 18+**
 
-2. Start the server:
+### 1. Install dependencies
 
-   ```bash
-   npm start
-   ```
+From the project root:
 
-   Auto-restart on file changes (Node 18+):
+```bash
+cd backend && npm install
+cd ../frontend && npm install
+```
 
-   ```bash
-   npm run dev
-   ```
+### 2. Start the app (development)
 
-3. Default port is **3000**. The API listens at e.g. `http://localhost:3000`.
+From the project root:
 
-   - Health check: `GET /health`
-   - Barebones test UI in the browser: **`http://localhost:3000/`** (must be served by the running app, not opened as a local file)
+```bash
+npm start
+```
 
-4. Use a different port (optional):
+This starts the API on **http://localhost:3000** and serves the React UI from **`frontend/src`** with hot reload (Vite middleware). Edit frontend files and refresh the browser to see changes.
 
-   ```bash
-   PORT=8080 npm start
-   ```
+Auto-restart the API when backend files change:
+
+```bash
+npm run dev
+```
+
+### 3. Production build (optional)
+
+Build the frontend, then run the server in production mode (serves `frontend/dist`):
+
+```bash
+npm run build:frontend
+npm run start:prod
+```
+
+### 4. Frontend-only dev (optional)
+
+If you only work on the UI and the API is already on port 3000:
+
+```bash
+cd frontend && npm run dev
+```
+
+Opens **http://localhost:5173** with API requests proxied to port 3000.
+
+### Port
+
+Default port is **3000**. Override with:
+
+```bash
+PORT=8080 npm start
+```
 
 ---
 
-## Main endpoints
+## Frontend
+
+| Route | Page |
+|-------|------|
+| `/` | Movie list (genre filter, delete) |
+| `/movie/create` | Add movie |
+| `/movie/edit/:id` | Edit movie |
+| `/movie/:id` | Movie detail, reviews, write review |
+| `*` | 404 page |
+
+**Stack:** React, React Router, plain CSS.
+
+---
+
+## API endpoints
+
+Base URL: `http://localhost:3000`
 
 | Name | Method | Path | Description |
 |------|--------|------|-------------|
-| `movie/create` | `POST` | `/movie/create` | Persists a new movie after validating uniqueness (**title + year**). |
-| `movie/list` | `GET` | `/movie/list` | Returns all movies (each includes **`averageRating`** from linked reviews). |
-| `movie/get` | `GET` | `/movie/get?id=` | Returns one movie by ID plus its reviews. |
-| `movie/update` | `POST` | `/movie/update` | Updates a movie by **id**; rejects if another movie already has the same **title + year**. |
-| `review/create` | `POST` | `/review/create` | Adds a review linked to **movieId** (movie must exist). |
-| `review/delete` | `DELETE` | `/review/delete?id=` | Removes a review by ID from `reviews.json`. |
-| `review/listByMovie` | `GET` | `/review/listByMovie?movieId=` | Returns all reviews whose **movieId** matches (movie must exist). |
+| Health | `GET` | `/health` | Service health check |
+| `movie/list` | `GET` | `/movie/list` | All movies with **`averageRating`** |
+| `movie/create` | `POST` | `/movie/create` | Create movie (unique **title + year**) |
+| `movie/get` | `GET` | `/movie/get?id=` | One movie and its reviews |
+| `movie/update` | `POST` | `/movie/update` | Update by **id** |
+| `movie/delete` | `DELETE` | `/movie/delete?id=` | Delete movie and its reviews |
+| `review/create` | `POST` | `/review/create` | Add review (**movieId**, rating 1–5, text) |
+| `review/delete` | `DELETE` | `/review/delete?id=` | Delete review by ID |
+| `review/listByMovie` | `GET` | `/review/listByMovie?movieId=` | Reviews for a movie |
+
+---
+
+## Backend layout
+
+| Layer | Role |
+|-------|------|
+| `routes/` | HTTP paths |
+| `controllers/` | Request handling |
+| `validators/` | Input validation |
+| `dao/` | Read/write `backend/db/*.json` |
+
+---
+
+## Scripts (root)
+
+| Script | Description |
+|--------|-------------|
+| `npm start` | API + live React UI on port 3000 |
+| `npm run dev` | Same, with `--watch` on the backend |
+| `npm run start:prod` | API + built static UI from `frontend/dist` |
+| `npm run build:frontend` | Production build of the React app |
